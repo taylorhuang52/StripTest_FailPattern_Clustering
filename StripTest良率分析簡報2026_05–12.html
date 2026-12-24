@@ -104,7 +104,7 @@ button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:8px;p
 <section class="s" id="s16"><h2>⑭ Failure Mode 的時間與位置</h2>
 <div class="card"><h3>各週損失 unit(依型態堆疊)</h3><div id="c16"></div></div>
 <div class="three"><div class="card"><h3>B 單一 site 失效(site 良率&lt;97% 的 strip 數)</h3><div id="f1"></div></div><div class="card"><h3>C IPD-10V／VTH&lt;1.5V 區域性</h3><div id="f2"></div></div><div class="card"><h3>D BVDSS 偏高</h3><div id="f3"></div></div></div>
-<div class="card"><h3>歷史「整個 site 良率 &lt; 5%」次數(全期間)</h3><div id="f4"></div></div>
+<div class="two"><div class="card"><h3>「整個 site 良率 &lt; 5%」次數:全期間(5/8–12/23)</h3><div id="f4"></div></div><div class="card"><h3>「整個 site 良率 &lt; 5%」次數:僅 12 月(12/1–12/23)</h3><div id="f5"></div></div></div>
 <div id="i16"></div></section>
 
 <section class="s" id="s10"><h2>⑮ 建議</h2>
@@ -303,9 +303,9 @@ $('#c16').innerHTML=s+'</svg><div class="lgs">'+[...M.map(m=>[m.k,m.k+' '+m.labe
 const fm=k=>FM.modes.find(m=>m.k==k).sites;const g4=(v,id,fmt)=>gm(id,[0,1,2,3].map(r=>v.slice(r*6,r*6+6)),1,fmt);
 g4(fm('B'),'#f1',x=>x+' 條');g4(fm('C'),'#f2',x=>x+' 條');g4(fm('D'),'#f3',x=>x+' 條');
 const da=FM.dead_all,mid=da.slice(6,18).reduce((a,b)=>a+b,0),dt_=da.reduce((a,b)=>a+b,0);
-gm('#f4',[0,1,2,3].map(r=>da.slice(r*6,r*6+6)),1,x=>x+' 次');
+gm('#f4',[0,1,2,3].map(r=>da.slice(r*6,r*6+6)),1,x=>x+' 次');const dd=FM.dead_dec;gm('#f5',[0,1,2,3].map(r=>dd.slice(r*6,r*6+6)),1,x=>x+' 次');
 const cs=FM.modes.find(m=>m.k=='C').sites,crow=[0,1,2,3].map(r=>cs.slice(r*6,r*6+6).reduce((a,b)=>a+b,0));
-$('#i16').innerHTML=`<div class="ins r"><b>位置有規律:</b>B(單一 site 全失效)與歷史上 site 良率 &lt;5% 的次數,${dt_} 次(來自 20 條 strip)中有 ${mid} 次(${Math.round(mid/dt_*100)}%)落在中間兩列(site 07–18),與先前「漏電異常集中在中間列」一致;C(IPD-10V／VTH&lt;1.5V)則偏下排,第 3–4 列占 ${Math.round((crow[2]+crow[3])/crow.reduce((a,b)=>a+b,0)*100)}%;D(BVDSS)與 E(IDSS3)分散在各 site,屬批次性而非位置性。</div><div class="ins w"><b>時間:</b>12/12 週(W50)被單一重大事件 A 主導;W51 起 C(CC)、D 與 E(AC)增加(W51 的 C 占 1,850 unit),W52 前 3 天每條平均損失約 21 unit,與 W51 相當,建議持續追蹤。</div>`;
+$('#i16').innerHTML=`<div class="ins r"><b>位置有規律:</b>全期間(5/8–12/23)整個 site 良率 &lt;5% 共 ${dt_} 次(來自 20 條 strip),其中 ${mid} 次(${Math.round(mid/dt_*100)}%)落在中間兩列(site 07–18);只看 12 月則為 ${dd.reduce((a,b)=>a+b,0)} 次(site 10、13、15、16、18,全在中間兩列)。與先前「漏電異常集中在中間列」一致;C(IPD-10V／VTH&lt;1.5V)則偏下排,第 3–4 列占 ${Math.round((crow[2]+crow[3])/crow.reduce((a,b)=>a+b,0)*100)}%;D(BVDSS)與 E(IDSS3)分散在各 site,屬批次性而非位置性。</div><div class="ins w"><b>時間:</b>12/12 週(W50)被單一重大事件 A 主導;W51 起 C(CC)、D 與 E(AC)增加(W51 的 C 占 1,850 unit),W52 前 3 天每條平均損失約 21 unit,與 W51 相當,建議持續追蹤。</div>`;
 /* nav */
 const S=[...document.querySelectorAll('.s')];let cur=0;
 function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((e,k)=>e.classList.toggle('on',k==cur));$('#pg').textContent=(cur+1)+' / '+S.length;try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}window.scrollTo(0,0)}
